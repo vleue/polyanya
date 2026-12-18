@@ -6,14 +6,26 @@ on:
       - "main"
   pull_request:
 
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+
 jobs:
   benchmarks:
     name: Run benchmarks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install stable toolchain
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Install CodSpeed
         run: cargo install cargo-codspeed
@@ -22,7 +34,7 @@ jobs:
         run: cargo codspeed build
 
       - name: Run the benchmarks
-        uses: CodSpeedHQ/action@v5
+        uses: CodSpeedHQ/action@v5.8.1
         with:
           mode: instrumentation
           run: cargo codspeed run
@@ -32,9 +44,14 @@ jobs:
     name: Run benchmarks (detailed-layers)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install stable toolchain
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Install CodSpeed
         run: cargo install cargo-codspeed
@@ -43,7 +60,7 @@ jobs:
         run: cargo codspeed build --features detailed-layers,recast --bench path --bench no_path --bench layers
 
       - name: Run the benchmarks
-        uses: CodSpeedHQ/action@v5
+        uses: CodSpeedHQ/action@v5.8.1
         with:
           mode: instrumentation
           run: cargo codspeed run --bench path --bench no_path --bench layers

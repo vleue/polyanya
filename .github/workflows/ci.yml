@@ -4,14 +4,26 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+
 jobs:
   format:
     name: Format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Install stable toolchain
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Check format
         run: |
@@ -22,10 +34,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Run clippy
         run: |
@@ -40,10 +56,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Run tests
         run: |
@@ -54,10 +74,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Check every target
         run: |
@@ -72,10 +96,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Run tests
         run: |
@@ -86,10 +114,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Run tests
         run: |
@@ -100,10 +132,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Run tests
         run: |
@@ -115,10 +151,14 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Run soak
         run: |
@@ -133,10 +173,14 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install stable toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: |
+          for attempt in 1 2 3 4 5; do rustup toolchain install stable --profile minimal --no-self-update && break; [ "$attempt" -lt 5 ] || exit 1; sleep 30; done
+          rustup default stable
 
       - name: Run soak
         run: |
